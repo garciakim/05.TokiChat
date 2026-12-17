@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+  <title>🌸 TokiChat - Cute Twitch Chat Custom Widget Builder 🌸</title>
+  <meta name="description" content="Design, style & export adorable Twitch chat bubble overlays. Instantly copy custom HTML, CSS, JS, Fields, and Data code for StreamElements.">
+
+  <!-- Cute Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Fredoka:wght@300..700&family=M+PLUS+Rounded+1c:wght@400;700&family=Pacifico&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="app-container">
+
+    <!-- TokiChat Styled Sidebar Editor -->
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <h1>🌸 TokiChat - Cute Builder <span class="kawaii-heart-badge">ver 1</span></h1>
+        <p class="subtitle">Design customized Twitch chat bubbles for StreamElements.<br>Adjust, preview live, and copy codes instantly!</p>
+      </div>
+
+      <!-- Tab Buttons -->
+      <nav class="sidebar-tabs">
+        <button class="tab-btn active" data-tab="bubble" id="tab-btn-bubble">
+          <span>💬</span>
+          <span>Bubble</span>
+        </button>
+        <button class="tab-btn" data-tab="roles" id="tab-btn-roles">
+          <span>👑</span>
+          <span>Roles &amp; Alerts</span>
+        </button>
+        <button class="tab-btn" data-tab="text" id="tab-btn-text">
+          <span>✍️</span>
+          <span>Typography</span>
+        </button>
+        <button class="tab-btn" data-tab="behavior" id="tab-btn-behavior">
+          <span>⚙️</span>
+          <span>Behaviors</span>
+        </button>
+        <button class="tab-btn" data-tab="export" id="tab-btn-export">
+          <span>🔌</span>
+          <span>SE Tabs</span>
+        </button>
+      </nav>
+
+      <!-- Scrollable Configuration Area -->
+      <div class="sidebar-scroll">
+
+        <!-- PANEL 1: SPEECH BUBBLE STYLE -->
+        <div id="panel-bubble" class="tab-panel active">
+          <div class="settings-group">
+            <div class="group-title">⭐️ Bubble Style Presets</div>
+            <div class="presets-grid">
+              <button class="preset-btn active" onclick="loadPreset('rounded')">🧁 Very Rounded (Default)</button>
+              <button class="preset-btn" onclick="loadPreset('square-round')">🎈 Square Rounded</button>
+              <button class="preset-btn" onclick="loadPreset('cloud')">☁️ Cozy Cloud</button>
+              <button class="preset-btn" onclick="loadPreset('retro')">👾 Retro Pixel</button>
+              <button class="preset-btn" onclick="loadPreset('sharp')">⏹️ Sharp Square</button>
+              <button class="preset-btn" onclick="loadPreset('cozy-peach')">🍑 Cozy Peach</button>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <div class="group-title">🎨 Colors, Outlines &amp; Shadow</div>
+            
+            <div class="form-item">
+              <label>Bubble Fill Color</label>
+              <div class="color-picker-wrapper">
+                <input type="color" id="color-bubble-fill" class="color-input" value="#FFEBF0" oninput="updateSettings()">
+                <div class="color-hex-label" id="hex-bubble-fill">#FFEBF0</div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-item">
+                <label>Outline Color</label>
+                <div class="color-picker-wrapper">
+                  <input type="color" id="color-bubble-stroke" class="color-input" value="#4E1E00" oninput="updateSettings()">
+                  <div class="color-hex-label" id="hex-bubble-stroke">#4E1E00</div>
+                </div>
+              </div>
+              <div class="form-item">
+                <label>Outline Width</label>
+                <div class="slider-container">
+                  <input type="range" id="input-bubble-stroke-width" class="slider" min="0" max="12" value="4" oninput="updateSettings()">
+                  <span class="slider-val" id="val-bubble-stroke-width">4</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-item" style="margin-top: 10px;">
+              <label class="switch-label" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                <input type="checkbox" id="checkbox-enable-shadow" checked onchange="updateSettings()" style="width: 18px; height: 18px;">
+                <span>Show Chat Bubble Shadow</span>
+              </label>
+            </div>
+
+            <div class="form-item" id="shadow-intensity-wrapper" style="transition: opacity 0.2s;">
+              <label>Shadow Intensity (%)</label>
+              <div class="slider-container">
+                <input type="range" id="input-shadow-intensity" class="slider" min="10" max="100" value="35" oninput="updateSettings()">
+                <span class="slider-val" id="val-shadow-intensity">35%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <div class="group-title">📐 Roundness, Padding &amp; Size</div>
+            
+            <div class="form-row">
+              <div class="form-item">
+                <label>Corner Roundness</label>
+                <div class="slider-container">
+                  <input type="range" id="input-bubble-radius" class="slider" min="0" max="40" value="24" oninput="updateSettings()">
+                  <span class="slider-val" id="val-bubble-radius">24</span>
+                </div>
+              </div>
+              <div class="form-item">
+                <label>Internal Padding</label>
+                <div class="slider-container">
+                  <input type="range" id="input-bubble-padding" class="slider" min="6" max="36" value="16" oninput="updateSettings()">
+                  <span class="slider-val" id="val-bubble-padding">16</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bubble Rotation Slider -->
+            <div class="form-item" style="margin-top: 10px;">
+              <label>Bubble Rotation (Tilt Left / Right)</label>
+              <div class="slider-container">
+                <input type="range" id="input-bubble-rotation" class="slider" min="-15" max="15" value="0" oninput="updateSettings()">
+                <span class="slider-val" id="val-bubble-rotation">0°</span>
+              </div>
+              <p style="font-size: 11px; color: var(--kawaii-gray); margin-top: 4px;">Chat and alert bubbles share matching rotation anchors for equal pixel spacing.</p>
+            </div>
+
+            <div class="form-item" style="margin-top: 10px;">
+              <label class="switch-label" style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-bottom: 8px;">
+                <input type="checkbox" id="checkbox-uniform-width" onchange="updateSettings()" style="width: 18px; height: 18px;">
+                <span>Uniform / Fixed Width (Fill Row)</span>
+              </label>
+            </div>
+
+            <div class="form-item" id="uniform-width-slider-wrapper" style="opacity: 0.5; pointer-events: none; transition: opacity 0.2s;">
+              <label>Custom Width (%)</label>
+              <div class="slider-container">
+                <input type="range" id="input-bubble-width-pct" class="slider" min="20" max="100" value="80" oninput="updateSettings()">
+                <span class="slider-val" id="val-bubble-width-pct">80%</span>
+              </div>
+            </div>
+
+            <div class="form-item" style="margin-top: 10px;">
+              <label class="switch-label" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                <input type="checkbox" id="checkbox-enable-tail" checked onchange="updateSettings()" style="width: 18px; height: 18px;">
+                <span>Show Speech Tail (Matches Text Alignment)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 2: CUSTOM CHANNEL ROLES & ALERTS -->
+        <div id="panel-roles" class="tab-panel">
+          <div class="settings-group">
+            <div class="group-title">👑 Custom Channel Roles &amp; Alerts</div>
+            <p style="font-size: 11px; color: var(--kawaii-gray); margin-bottom: 12px; line-height: 1.4em;">
+              Customize individual role options and Twitch alert parameters. Alert backgrounds follow their synced role colors or can be fully customized with any color below!
+            </p>
+
+            <div id="roles-customization-accordion">
+              <!-- Roles and Alerts rendered dynamically by JS in loadRolesPanel() -->
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 3: TYPOGRAPHY / FONT CUSTOMIZER -->
+        <div id="panel-text" class="tab-panel">
+          <div class="settings-group">
+            <div class="group-title">✍️ Fonts &amp; Sizes</div>
+            
+            <div class="form-item">
+              <label for="select-username-font">👑 Username Font Family</label>
+              <select id="select-username-font" class="select-input" onchange="updateSettings()">
+                <option value="Fredoka" selected>Fredoka (Kawaii Chubby)</option>
+                <option value="Cherry Bomb One">Cherry Bomb (Bold Pop)</option>
+                <option value="Quicksand">Quicksand (Modern Clean)</option>
+                <option value="Pacifico">Pacifico (Cute Script)</option>
+                <option value="M PLUS Rounded 1c">M PLUS Rounded (Warm &amp; Cozy)</option>
+                <option value="monospace">Retro Terminal (Chiptune)</option>
+              </select>
+            </div>
+
+            <div class="form-item">
+              <label for="select-message-font">💬 Message Font Family</label>
+              <select id="select-message-font" class="select-input" onchange="updateSettings()">
+                <option value="Fredoka" selected>Fredoka (Kawaii Chubby)</option>
+                <option value="Cherry Bomb One">Cherry Bomb (Bold Pop)</option>
+                <option value="Quicksand">Quicksand (Modern Clean)</option>
+                <option value="Pacifico">Pacifico (Cute Script)</option>
+                <option value="M PLUS Rounded 1c">M PLUS Rounded (Warm &amp; Cozy)</option>
+                <option value="monospace">Retro Terminal (Chiptune)</option>
+              </select>
+            </div>
+
+            <div class="form-row" style="margin-top: 12px;">
+              <div class="form-item">
+                <label>👑 Username Font Size</label>
+                <div class="slider-container">
+                  <input type="range" id="input-username-size" class="slider" min="10" max="36" value="16" oninput="updateSettings()">
+                  <span class="slider-val" id="val-username-size">16</span>
+                </div>
+              </div>
+              <div class="form-item">
+                <label>💬 Message Font Size</label>
+                <div class="slider-container">
+                  <input type="range" id="input-font-size" class="slider" min="10" max="36" value="18" oninput="updateSettings()">
+                  <span class="slider-val" id="val-font-size">18</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-item" style="margin-top: 12px;">
+              <label for="select-text-align">Text Alignment</label>
+              <select id="select-text-align" class="select-input" onchange="updateSettings()">
+                <option value="left" selected>Left Align</option>
+                <option value="center">Center Align</option>
+                <option value="right">Right Align</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <div class="group-title">🎨 Chat Elements Aesthetics</div>
+            
+            <div class="form-item">
+              <label>Message Text Color</label>
+              <div class="color-picker-wrapper">
+                <input type="color" id="color-message-text" class="color-input" value="#4E1E00" oninput="updateSettings()">
+                <div class="color-hex-label" id="hex-message-text">#4E1E00</div>
+              </div>
+            </div>
+
+            <div class="form-item" id="select-text-transform-wrapper">
+              <label for="select-text-transform">Message Capitalization</label>
+              <select id="select-text-transform" class="select-input" onchange="updateSettings()">
+                <option value="none" selected>As Is (Normal)</option>
+                <option value="uppercase">All UPPERCASE</option>
+                <option value="lowercase">all lowercase</option>
+              </select>
+            </div>
+
+            <div class="form-item">
+              <label class="switch-label" style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-bottom: 8px;">
+                <input type="checkbox" id="checkbox-override-name" onchange="updateSettings()" style="width: 18px; height: 18px;">
+                <span>Override Twitch colors (Force custom color)</span>
+              </label>
+            </div>
+
+            <div class="form-item" id="custom-name-color-item" style="opacity: 0.5; pointer-events: none; transition: opacity 0.2s;">
+              <label>Custom Nickname Fallback Color</label>
+              <div class="color-picker-wrapper">
+                <input type="color" id="color-nick-text" class="color-input" value="#FF85A2" oninput="updateSettings()">
+                <div class="color-hex-label" id="hex-nick-text">#FF85A2</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <div class="group-title">🎀 Header Separator</div>
+            
+            <div class="form-item">
+              <label class="switch-label" style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin-bottom: 8px;">
+                <input type="checkbox" id="checkbox-enable-separator" onchange="updateSettings()" style="width: 18px; height: 18px;">
+                <span>Enable Header Separator Line</span>
+              </label>
+            </div>
+
+            <div id="separator-customization-wrapper" style="opacity: 0.5; pointer-events: none; transition: opacity 0.2s;">
+              <div class="form-row">
+                <div class="form-item">
+                  <label>Line Style</label>
+                  <select id="select-separator-style" class="select-input" onchange="updateSettings()">
+                    <option value="solid" selected>Solid Comic</option>
+                    <option value="dashed">Dashed Candy</option>
+                    <option value="dotted">Dotted Bubble</option>
+                    <option value="double">Double Ribbon</option>
+                  </select>
+                </div>
+                <div class="form-item">
+                  <label>Line Thickness</label>
+                  <div class="slider-container">
+                    <input type="range" id="input-separator-thickness" class="slider" min="1" max="8" value="2" oninput="updateSettings()">
+                    <span class="slider-val" id="val-separator-thickness">2</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-item" style="margin-top: 10px;">
+                <label>Separator Color</label>
+                <div class="color-picker-wrapper">
+                  <input type="color" id="color-separator" class="color-input" value="#4E1E00" oninput="updateSettings()">
+                  <div class="color-hex-label" id="hex-separator">#4E1E00</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 4: BEHAVIORS & LIMITS -->
+        <div id="panel-behavior" class="tab-panel">
+          <div class="settings-group">
+            <div class="group-title">⚙️ Chat Flow Behaviors</div>
+            
+            <div class="form-item">
+              <label>Max Visible Messages (Limit)</label>
+              <div class="slider-container">
+                <input type="range" id="input-chat-limit" class="slider" min="2" max="25" value="10" oninput="updateSettings()">
+                <span class="slider-val" id="val-chat-limit">10</span>
+              </div>
+              <p style="font-size: 11px; color: var(--kawaii-gray); margin-top: 4px;">Old messages automatically scroll out when new ones arrive.</p>
+            </div>
+
+            <div class="form-item">
+              <label>Bubble Vertical Spacing (px)</label>
+              <div class="slider-container">
+                <input type="range" id="input-bubble-spacing" class="slider" min="4" max="32" value="12" oninput="updateSettings()">
+                <span class="slider-val" id="val-bubble-spacing">12</span>
+              </div>
+              <p style="font-size: 11px; color: var(--kawaii-gray); margin-top: 4px;">Adjust space/gap between consecutive chat bubbles &amp; alert bubbles (consistently preserved at any rotation angle).</p>
+            </div>
+
+            <div class="form-item">
+              <label>Auto-Hide Message (0 = Never Hide)</label>
+              <div class="slider-container">
+                <input type="range" id="input-hide-after" class="slider" min="0" max="60" value="0" oninput="updateSettings()">
+                <span class="slider-val" id="val-hide-after">0</span>
+              </div>
+              <p style="font-size: 11px; color: var(--kawaii-gray); margin-top: 4px;" id="hide-after-status-text">Messages stay permanently visible.</p>
+            </div>
+          </div>
+
+          <!-- TWITCH ALERTS INTEGRATION GROUP -->
+          <div class="settings-group">
+            <div class="group-title">🚨 Twitch Alerts Integration</div>
+            
+            <div class="form-item">
+              <label class="switch-label" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                <input type="checkbox" id="checkbox-enable-alerts" checked onchange="updateSettings()" style="width: 18px; height: 18px;">
+                <span style="font-size: 13px; font-weight: 700;">Enable Twitch Alerts Overlay</span>
+              </label>
+            </div>
+
+            <div id="alerts-sub-toggles-wrapper" style="margin-top: 10px; padding-left: 12px; border-left: 3px dotted var(--candy-pink); transition: opacity 0.2s;">
+              <div class="form-item" style="margin-bottom: 8px;">
+                <label class="switch-label" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                  <input type="checkbox" id="checkbox-show-sub-message" checked onchange="updateSettings()" style="width: 16px; height: 16px;">
+                  <span style="font-size: 11.5px;">Show Subscriber &amp; Gift Custom Message</span>
+                </label>
+              </div>
+              <div class="form-item" style="margin-bottom: 8px;">
+                <label class="switch-label" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                  <input type="checkbox" id="checkbox-show-cheer-message" checked onchange="updateSettings()" style="width: 16px; height: 16px;">
+                  <span style="font-size: 11.5px;">Show Cheer (Bits) Message</span>
+                </label>
+              </div>
+              <div class="form-item" style="margin-bottom: 8px;">
+                <label class="switch-label" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                  <input type="checkbox" id="checkbox-show-tip-message" checked onchange="updateSettings()" style="width: 16px; height: 16px;">
+                  <span style="font-size: 11.5px;">Show Tip (Donation) Message</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <div class="group-title">👑 Badges &amp; Identity</div>
+            
+            <div class="form-item">
+              <label class="switch-label" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                <input type="checkbox" id="checkbox-show-badges" checked onchange="updateSettings()" style="width: 18px; height: 18px;">
+                <span>Display Twitch User Badges</span>
+              </label>
+            </div>
+
+            <div class="form-item">
+              <label class="switch-label" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                <input type="checkbox" id="checkbox-show-username" checked onchange="updateSettings()" style="width: 18px; height: 18px;">
+                <span>Display Twitch Username</span>
+              </label>
+            </div>
+
+            <div class="form-item">
+              <label class="switch-label" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                <input type="checkbox" id="checkbox-animate-bounce" checked onchange="updateSettings()" style="width: 18px; height: 18px;">
+                <span>Enable Cute Message Animation</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-group" id="message-animations-flow-group" style="transition: opacity 0.2s;">
+            <div class="group-title">🎬 Message Animations &amp; Flow</div>
+            
+            <div class="form-item">
+              <label for="select-message-animation">Entrance Animation</label>
+              <select id="select-message-animation" class="select-input" onchange="updateSettings()">
+                <option value="bounce" selected>Cute Entry Bounce</option>
+                <option value="fade-up">Fade Up</option>
+                <option value="fade-down">Fade Down</option>
+                <option value="slide-right">Slide Right</option>
+                <option value="slide-left">Slide Left</option>
+              </select>
+            </div>
+
+            <div class="form-item">
+              <label for="select-flow-direction">OBS Flow Direction / Alignment</label>
+              <select id="select-flow-direction" class="select-input" onchange="updateSettings()">
+                <option value="flex-end" selected>Bottom to Top (Default)</option>
+                <option value="flex-start">Top to Bottom</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <div class="group-title">🛡️ Moderation &amp; Exclusions</div>
+            
+            <div class="form-item">
+              <label class="switch-label" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                <input type="checkbox" id="checkbox-hide-commands" checked onchange="updateSettings()" style="width: 18px; height: 18px;">
+                <span>Hide messages with ! (commands)</span>
+              </label>
+            </div>
+
+            <div class="form-item">
+              <label>Ignored users (comma separated)</label>
+              <input type="text" id="input-ignored-users" class="input-text" value="StreamElements,Sery_bot" oninput="updateSettings()">
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 5: EXPORT TABS -->
+        <div id="panel-export" class="tab-panel">
+          <div class="code-export-container">
+            <div class="code-tabs">
+              <button class="code-tab-btn active" data-code-tab="html" onclick="switchCodeTab('html')">HTML</button>
+              <button class="code-tab-btn" data-code-tab="css" onclick="switchCodeTab('css')">CSS</button>
+              <button class="code-tab-btn" data-code-tab="js" onclick="switchCodeTab('js')">JS</button>
+              <button class="code-tab-btn" data-code-tab="fields" onclick="switchCodeTab('fields')">FIELDS</button>
+              <button class="code-tab-btn" data-code-tab="data" onclick="switchCodeTab('data')">DATA</button>
+            </div>
+
+            <div class="code-wrapper">
+              <button class="code-copy-btn" id="btn-copy-code" onclick="copyCurrentCode()">📋 Copy Code</button>
+              <textarea class="code-content" id="code-block-viewer" readonly></textarea>
+            </div>
+            
+            <p style="font-size: 12px; color: var(--kawaii-dark); margin-top: 10px; line-height: 1.4em;"><br>
+              💡 <b>How to place on StreamElements:</b><br>
+              1. Open your StreamElements Dashboard &rarr; <b>My Overlays</b>.<br>
+              2. Click <b>New Overlay</b> &rarr; Click <b>"+"</b> &rarr; <b>Static/Custom</b> &rarr; <b>Custom Widget</b>.<br>
+              3. Click <b>Open Editor</b> on the left panel.<br>
+              4. Copy-paste each respective tab code block (HTML, CSS, JS, FIELDS) into its StreamElements editor tab, then click <b>DONE</b> and <b>SAVE</b>!
+              <br><br>
+              💡 <b>No changes on StreamElements?</b><br>
+              1. If the colors, icon from the webpage didn't reflect on Stream Elements, <b>delete</b> the layer<br>
+              2. Go to <b>Add Widget &gt; Static/Custom</b>, look for <b>Custom Widget</b>, Setting tab will open<br>
+              3. Click the <b>Open Editor</b> and copy each corresponding code, then click <b>DONE</b> and <b>SAVE</b>!
+               <br><br>
+              💡 <b style="color:red;">And Lastly</b><br>
+              1. Set the Test Simulation Mode to <b>No, Live Chat Mode</b><br>
+              2. If that didn't work, let me know!<br>
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer action bar -->
+      <div class="sidebar-actions">
+        <button class="btn btn-outline" onclick="resetToDefaults()">
+          🔄 Reset Design Parameters
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Live Preview Area -->
+    <main id="preview-area">
+      <!-- Top header bar for testing environments -->
+      <div class="preview-bar">
+        <div class="preview-title">
+          <div class="indicator"></div>
+          <span>Stream Live Simulator</span>
+        </div>
+        <div class="canvas-options">
+          <span style="font-size:12px; font-weight:700; color: #eee;">OBS Backdrop:</span>
+          <button class="canvas-bg-toggle active" onclick="changeBackdrop('checkerboard')" id="btn-bg-checkerboard">🏁 Chess</button>
+          <button class="canvas-bg-toggle" onclick="changeBackdrop('greenscreen')" id="btn-bg-greenscreen">🟢 Chroma</button>
+          <button class="canvas-bg-toggle" onclick="changeBackdrop('softpink')" id="btn-bg-softpink">🌸 Pink</button>
+        </div>
+      </div>
+
+      <!-- Main center canvas rendering -->
+      <div id="canvas-container">
+        
+        <div id="canvas-viewport" class="bg-checkerboard">
+          <!-- Animated elements list -->
+          <div class="simulated-chat-box" id="live-chat-viewport">
+            <!-- Messages populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Simulation Control Bar below Canvas -->
+        <div class="simulator-control-panel">
+          <span style="font-size: 11px; font-weight: bold; color: var(--candy-pink); display: flex; align-items: center; gap: 4px;">
+            ✨ Interactive Test Simulator
+          </span>
+          <div class="sim-row-grid">
+            <input type="text" id="sim-user-input" class="sim-input" value="StreamerName" placeholder="Username">
+            <select id="sim-role-input" class="sim-input" style="cursor: pointer;">
+              <option value="broadcaster">👑 Broadcaster</option>
+              <option value="leadModerator">🛡️ Lead Moderator</option>
+              <option value="moderator">🗡️ Moderator</option>
+              <option value="vip">💎 VIP</option>
+              <option value="artist">🎨 Artist</option>
+              <option value="chatbot">🤖 Chat Bot</option>
+              <option value="subscriber" selected>💖 Subscriber</option>
+              <option value="founder">🏆 Founder</option>
+              <option value="normal">👤 Regular User</option>
+            </select>
+            <input type="text" id="sim-text-input" class="sim-input" value="Oh my gosh! This custom bubble chat widget is incredibly adorable! 🎀🍡" placeholder="Type a chat message...">
+          </div>
+
+          <!-- Alert trigger row with Community Gift Sub trigger button -->
+          <div class="sim-alert-row" style="display: flex; gap: 6px; margin-top: 4px; align-items: center; flex-wrap: wrap;">
+            <span style="font-size: 11px; color: #aaa; white-space: nowrap; font-weight: bold;">Sim Alert:</span>
+            <button class="btn btn-outline" style="padding: 4px 8px; font-size: 11px; flex: 1; min-width: 60px; border-color: #555; background: #222; color: #fff;" onclick="triggerSimulatedAlert('follower')">👤 Follow</button>
+            <button class="btn btn-outline" style="padding: 4px 8px; font-size: 11px; flex: 1; min-width: 60px; border-color: #555; background: #222; color: #fff;" onclick="triggerSimulatedAlert('subscriber')">💖 Sub</button>
+            <button class="btn btn-outline" style="padding: 4px 8px; font-size: 11px; flex: 1.3; min-width: 95px; border-color: #555; background: #222; color: #fff;" onclick="triggerSimulatedAlert('communityGift')">🎁 Gift Sub</button>
+            <button class="btn btn-outline" style="padding: 4px 8px; font-size: 11px; flex: 1; min-width: 60px; border-color: #555; background: #222; color: #fff;" onclick="triggerSimulatedAlert('donation')">💵 Tip</button>
+            <button class="btn btn-outline" style="padding: 4px 8px; font-size: 11px; flex: 1; min-width: 60px; border-color: #555; background: #222; color: #fff;" onclick="triggerSimulatedAlert('cheer')">💎 Cheer</button>
+            <button class="btn btn-outline" style="padding: 4px 8px; font-size: 11px; flex: 1; min-width: 60px; border-color: #555; background: #222; color: #fff;" onclick="triggerSimulatedAlert('raid')">⚔️ Raid</button>
+          </div>
+
+          <div class="sim-btn-group" style="margin-top: 8px;">
+            <button class="btn btn-outline" style="padding: 6px 12px; font-size: 12px; flex: 1;" onclick="clearSimulatorChat()">
+              🗑️ Clear Chat
+            </button>
+            <button class="btn btn-outline" style="padding: 6px 12px; font-size: 12px; flex: 1.2;" onclick="simulateRandomMessage()">
+              🎲 Simulate Random
+            </button>
+            <button class="btn btn-pink" style="padding: 6px 12px; font-size: 12px; flex: 2;" onclick="triggerSimulatedMessage()">
+              💌 Simulate Chat Message 💌
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Tiny notification toaster -->
+  <div id="toast">Copied to clipboard successfully! 🌸</div>
+
+</body>
+  <script src="js/effects.js" type="application/javascript"></script>
+</html>
