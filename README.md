@@ -6,7 +6,7 @@
 
 # 🌸 TokiChat - Cute Chat & Alert🌸
 Design customized Twitch chat bubbles for StreamElements. Adjust, preview live, and copy codes instantly!
-I originally created this small alert and used AI assistance to make it more flexible and customizable for other users.
+I originally created this small chat box and used AI assistance to make it more flexible and customizable for other users.
 
 ## Stuff Used
 
